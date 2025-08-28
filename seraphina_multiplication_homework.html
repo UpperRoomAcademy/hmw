@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seraphina's Multiplication Homework</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 50%, #fff3e0 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 3px solid #9c27b0;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-size: 32px;
+            color: #9c27b0;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(156, 39, 176, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #1976d2;
+            margin: 10px 0;
+        }
+        
+        .encouragement {
+            background: linear-gradient(45deg, #ffd54f, #ffb74d);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 2px solid #ff9800;
+            font-size: 16px;
+            color: #e65100;
+            font-weight: bold;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #388e3c;
+            margin-bottom: 15px;
+            padding: 8px 15px;
+            background: #e8f5e8;
+            border-radius: 8px;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .problems {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .problem {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: transform 0.2s;
+        }
+        
+        .problem:hover {
+            transform: translateY(-2px);
+            border-color: #9c27b0;
+        }
+        
+        .problem-number {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .multiplication {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .answer-line {
+            border-bottom: 2px solid #9c27b0;
+            width: 100%;
+            height: 20px;
+            margin-top: 10px;
+        }
+        
+        .motivational {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(45deg, #e1f5fe, #f3e5f5);
+            border-radius: 10px;
+            border: 2px dashed #9c27b0;
+        }
+        
+        .motivational-text {
+            font-size: 18px;
+            color: #7b1fa2;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .star {
+            color: #ffc107;
+            font-size: 24px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                border: 2px solid #9c27b0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">✨ Seraphina's Multiplication Practice ✨</h1>
+            <p class="subtitle">Show off your amazing math skills!</p>
+        </div>
+        
+        <div class="encouragement">
+            🌟 You're doing fantastic, Seraphina! Take your time and believe in yourself! 🌟
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🎯 2-Digit × 2-Digit Problems</div>
+            <div class="problems">
+                <div class="problem">
+                    <div class="problem-number">Problem 1</div>
+                    <div class="multiplication">23 × 15</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 2</div>
+                    <div class="multiplication">34 × 22</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 3</div>
+                    <div class="multiplication">41 × 18</div>
+                    <div class="answer-line"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="motivational">
+            <p class="motivational-text">
+                <span class="star">⭐</span> Great job on the first section! You're a math superstar! <span class="star">⭐</span>
+            </p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🚀 3-Digit × 3-Digit Problems</div>
+            <div class="problems">
+                <div class="problem">
+                    <div class="problem-number">Problem 4</div>
+                    <div class="multiplication">123 × 112</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 5</div>
+                    <div class="multiplication">145 × 123</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 6</div>
+                    <div class="multiplication">156 × 134</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 7</div>
+                    <div class="multiplication">167 × 145</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 8</div>
+                    <div class="multiplication">189 × 156</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 9</div>
+                    <div class="multiplication">234 × 167</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 10</div>
+                    <div class="multiplication">245 × 178</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 11</div>
+                    <div class="multiplication">267 × 189</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 12</div>
+                    <div class="multiplication">289 × 201</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 13</div>
+                    <div class="multiplication">312 × 223</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 14</div>
+                    <div class="multiplication">334 × 245</div>
+                    <div class="answer-line"></div>
+                </div>
+                <div class="problem">
+                    <div class="problem-number">Problem 15</div>
+                    <div class="multiplication">356 × 267</div>
+                    <div class="answer-line"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="motivational">
+            <p class="motivational-text">
+                🎉 Wow, Seraphina! You've tackled all 15 problems! You should be so proud of yourself! 🎉
+            </p>
+        </div>
+        
+        <div class="footer">
+            Remember: Every mistake is a step closer to getting it right! 💜
+        </div>
+    </div>
+</body>
+</html>

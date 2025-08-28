@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nehemiah and the Sonic Adventure</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #87CEEB, #98FB98, #FFB6C1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .book-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            min-height: 600px;
+            padding: 40px;
+            position: relative;
+            border: 5px solid #FFD700;
+        }
+        
+        .page {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .title {
+            font-size: 2.5em;
+            color: #1E90FF;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        .page-content {
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #333;
+            margin: 40px 0;
+            text-align: left;
+        }
+        
+        .character-name {
+            color: #FF4500;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .page-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: #FFD700;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(45deg, #4169E1, #1E90FF);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-family: "Times New Roman", serif;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .illustration {
+            width: 100%;
+            height: 200px;
+            margin: 20px 0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            background: linear-gradient(45deg, #FFE4E1, #E0FFFF);
+            border: 3px solid #FFD700;
+        }
+        
+        .page-1 .illustration { background: linear-gradient(45deg, #FFFF99, #98FB98); }
+        .page-2 .illustration { background: linear-gradient(45deg, #87CEEB, #DDA0DD); }
+        .page-3 .illustration { background: linear-gradient(45deg, #F0E68C, #87CEFA); }
+        .page-4 .illustration { background: linear-gradient(45deg, #CD853F, #D2B48C); }
+        .page-5 .illustration { background: linear-gradient(45deg, #FF6347, #FFB6C1); }
+        .page-6 .illustration { background: linear-gradient(45deg, #9370DB, #BA55D3); }
+        .page-7 .illustration { background: linear-gradient(45deg, #696969, #A0A0A0); }
+        .page-8 .illustration { background: linear-gradient(45deg, #FF69B4, #FFB6C1); }
+        .page-9 .illustration { background: linear-gradient(45deg, #FFD700, #FFA500); }
+        .page-10 .illustration { background: linear-gradient(45deg, #32CD32, #98FB98); }
+        
+        .speech {
+            background: #F0F8FF;
+            border-left: 5px solid #1E90FF;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 1.2em;
+        }
+        
+        .the-end {
+            font-size: 3em;
+            color: #FF4500;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-top: 40px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <!-- Title Page -->
+        <div class="page active page-title">
+            <div class="page-number">Cover</div>
+            <h1 class="title">Nehemiah and the Sonic Adventure</h1>
+            <div class="illustration">🏃‍♂️💨🦔</div>
+            <div class="page-content" style="text-align: center; font-size: 1.6em; color: #1E90FF;">
+                A Colorful Adventure Story<br>
+                for Young Heroes
+            </div>
+        </div>
+
+        <!-- Page 1 -->
+        <div class="page page-1">
+            <div class="page-number">Page 1</div>
+            <div class="illustration">🚗🌞🏠</div>
+            <div class="page-content">
+                One sunny morning, Nehemiah was playing with his toy cars. Suddenly, a blue blur zoomed past his window. It was <span class="character-name">Sonic the Hedgehog!</span>
+            </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page page-2">
+            <div class="page-number">Page 2</div>
+            <div class="illustration">🦔👋😊</div>
+            <div class="page-content">
+                Sonic stopped and waved. 
+                <div class="speech">"Hi, Nehemiah! Want to go on an adventure?"</div>
+                Nehemiah's eyes lit up. 
+                <div class="speech">"Yes!"</div>
+            </div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page page-3">
+            <div class="page-number">Page 3</div>
+            <div class="illustration">🦊✈️🌳</div>
+            <div class="page-content">
+                Together they ran to the park. There stood <span class="character-name">Tails</span>, flying with his two tails. 
+                <div class="speech">"Hop on, Nehemiah,"</div>
+                Tails said kindly. Nehemiah held tight as they soared into the sky.
+            </div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page page-4">
+            <div class="page-number">Page 4</div>
+            <div class="illustration">🥊☁️🤖</div>
+            <div class="page-content">
+                High above the clouds, <span class="character-name">Knuckles</span> waited on a tall rock. 
+                <div class="speech">"Dr. Eggman is up to no good again. He has built a big robot!"</div>
+                Knuckles said.
+            </div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page page-5">
+            <div class="page-number">Page 5</div>
+            <div class="illustration">🤖👀💥</div>
+            <div class="page-content">
+                Suddenly the ground shook. The robot stomped into the field with glowing red eyes. Nehemiah took a deep breath. 
+                <div class="speech">"We can do this together!"</div>
+                he shouted.
+            </div>
+        </div>
+
+        <!-- Page 6 -->
+        <div class="page page-6">
+            <div class="page-number">Page 6</div>
+            <div class="illustration">💨👊🎯</div>
+            <div class="page-content">
+                Sonic spun into a ball and dashed. Tails swooped down to distract the robot. Knuckles punched the ground, making it shake. Nehemiah cheered, 
+                <div class="speech">"Go, friends, go!"</div>
+            </div>
+        </div>
+
+        <!-- Page 7 -->
+        <div class="page page-7">
+            <div class="page-number">Page 7</div>
+            <div class="illustration">🦔⚫😤</div>
+            <div class="page-content">
+                Then a dark figure appeared. It was <span class="character-name">Shadow the Hedgehog.</span> At first he looked serious and scary. But Nehemiah stepped forward and said, 
+                <div class="speech">"You can be good too."</div>
+            </div>
+        </div>
+
+        <!-- Page 8 -->
+        <div class="page page-8">
+            <div class="page-number">Page 8</div>
+            <div class="illustration">💭💥🦶</div>
+            <div class="page-content">
+                Shadow paused. He looked at Sonic, then at Nehemiah. 
+                <div class="speech">"Maybe you're right,"</div>
+                he whispered. With one strong kick, Shadow smashed the robot into pieces.
+            </div>
+        </div>
+
+        <!-- Page 9 -->
+        <div class="page page-9">
+            <div class="page-number">Page 9</div>
+            <div class="illustration">☀️😄🤝</div>
+            <div class="page-content">
+                The sun came out again. Everyone laughed and smiled. Sonic patted Nehemiah's shoulder. 
+                <div class="speech">"You were brave today,"</div>
+                Sonic said. Nehemiah grinned. 
+                <div class="speech">"Heroes are stronger together."</div>
+            </div>
+        </div>
+
+        <!-- The End -->
+        <div class="page page-10">
+            <div class="page-number">Final</div>
+            <div class="illustration">🌟🎉👫</div>
+            <div class="the-end">The End</div>
+            <div class="page-content" style="text-align: center; font-size: 1.3em; margin-top: 30px;">
+                Thank you for joining Nehemiah<br>
+                on his amazing adventure!<br><br>
+                Remember: Heroes are stronger together! 💙
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">◀ Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next ▶</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const totalPages = pages.length;
+        
+        function showPage(pageIndex) {
+            pages.forEach(page => page.classList.remove('active'));
+            pages[pageIndex].classList.add('active');
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = pageIndex === 0;
+            document.getElementById('nextBtn').disabled = pageIndex === totalPages - 1;
+            
+            // Change button text for last page
+            if (pageIndex === totalPages - 1) {
+                document.getElementById('nextBtn').textContent = 'Start Over';
+                document.getElementById('nextBtn').disabled = false;
+            } else {
+                document.getElementById('nextBtn').textContent = 'Next ▶';
+            }
+        }
+        
+        function changePage(direction) {
+            if (direction === 1 && currentPage === totalPages - 1) {
+                // Start over from beginning
+                currentPage = 0;
+            } else {
+                currentPage += direction;
+                if (currentPage < 0) currentPage = 0;
+                if (currentPage >= totalPages) currentPage = totalPages - 1;
+            }
+            
+            showPage(currentPage);
+        }
+        
+        // Initialize
+        showPage(0);
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' && currentPage > 0) {
+                changePage(-1);
+            } else if (e.key === 'ArrowRight') {
+                changePage(1);
+            }
+        });
+    </script>
+</body>
+</html>

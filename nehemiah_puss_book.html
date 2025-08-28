@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nehemiah and Puss in Boots</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", serif;
+            background: linear-gradient(135deg, #87CEEB, #98FB98, #FFB6C1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .book-container {
+            width: 900px;
+            height: 700px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #8B4513;
+        }
+
+        .page {
+            display: none;
+            padding: 40px;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(45deg, #FFF8DC, #F0F8FF);
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .page-layout {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            max-width: 800px;
+        }
+
+        .character-image {
+            width: 200px;
+            height: 200px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            border-radius: 50%;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .nehemiah { 
+            background: linear-gradient(45deg, #FFB347, #FFDAB9); 
+            animation: wiggle 4s ease-in-out infinite;
+        }
+        .puss { 
+            background: linear-gradient(45deg, #8B4513, #D2691E); 
+            animation: float 3s ease-in-out infinite;
+        }
+        .kitty { 
+            background: linear-gradient(45deg, #DDA0DD, #E6E6FA); 
+            animation: bounce 2.5s ease-in-out infinite;
+        }
+        .jack { 
+            background: linear-gradient(45deg, #2F4F4F, #696969); 
+            animation: wiggle 3.5s ease-in-out infinite reverse;
+        }
+        .goldilocks { 
+            background: linear-gradient(45deg, #FFD700, #FFA500); 
+            animation: float 4s ease-in-out infinite;
+        }
+        .bears { 
+            background: linear-gradient(45deg, #8B4513, #A0522D); 
+            animation: bounce 3.5s ease-in-out infinite;
+        }
+
+        .page-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 18px;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        .page-content {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #2F4F4F;
+            max-width: 500px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .character-name {
+            font-weight: bold;
+            color: #B22222;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title-page .page-content {
+            font-size: 48px;
+            font-weight: bold;
+            color: #8B0000;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            background: linear-gradient(45deg, #FFD700, #FF6347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            font-size: 18px;
+            font-family: "Times New Roman", serif;
+            background: linear-gradient(45deg, #FF6347, #FFD700);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .page-indicator {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        /* Special styling for different pages */
+        .page:nth-child(1) { background: linear-gradient(45deg, #FFE4E1, #E0FFFF); }
+        .page:nth-child(2) { background: linear-gradient(45deg, #F0FFF0, #FFF8DC); }
+        .page:nth-child(3) { background: linear-gradient(45deg, #E6E6FA, #F5FFFA); }
+        .page:nth-child(4) { background: linear-gradient(45deg, #FFE4B5, #FFEFD5); }
+        .page:nth-child(5) { background: linear-gradient(45deg, #FFF0F5, #F0F8FF); }
+        .page:nth-child(6) { background: linear-gradient(45deg, #FFFACD, #F5F5DC); }
+        .page:nth-child(7) { background: linear-gradient(45deg, #E0FFFF, #F0FFFF); }
+        .page:nth-child(8) { background: linear-gradient(45deg, #FFE4E1, #FFEFD5); }
+        .page:nth-child(9) { background: linear-gradient(45deg, #F0FFF0, #FFFACD); }
+        .page:nth-child(10) { background: linear-gradient(45deg, #E6E6FA, #FFE4B5); }
+        .page:nth-child(11) { background: linear-gradient(45deg, #FFD700, #FFA500); }
+
+        /* Decorative elements */
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 3px solid #FFD700;
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #FFD700;
+            font-size: 20px;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            color: #87CEEB;
+            font-size: 40px;
+            animation: float-cloud 6s ease-in-out infinite;
+        }
+
+        @keyframes float-cloud {
+            0%, 100% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+        }
+
+        .tree {
+            position: absolute;
+            color: #228B22;
+            font-size: 35px;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .magic-effect {
+            position: absolute;
+            font-size: 25px;
+            animation: magic-spin 2s linear infinite;
+        }
+
+        @keyframes magic-spin {
+            0% { transform: rotate(0deg) scale(0.8); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(0.8); }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <!-- Title Page -->
+        <div class="page active title-page">
+            <div class="page-content">
+                Nehemiah and Puss in Boots
+            </div>
+            <div class="sparkle" style="top: 20%; left: 15%;">✨</div>
+            <div class="sparkle" style="top: 30%; right: 20%; animation-delay: 0.5s;">⭐</div>
+            <div class="sparkle" style="bottom: 25%; left: 20%; animation-delay: 1s;">✨</div>
+            <div class="sparkle" style="bottom: 35%; right: 15%; animation-delay: 1.5s;">⭐</div>
+        </div>
+
+        <!-- Page 1 -->
+        <div class="page">
+            <div class="page-number">Page 1</div>
+            <div class="page-layout">
+                <div class="character-image nehemiah">👦</div>
+                <div class="page-content">
+                    One bright morning, Nehemiah heard a "Meow!" At his window sat a little cat… wearing a hat and boots! "I am <span class="character-name">Puss in Boots</span>," said the cat with a bow.
+                </div>
+                <div class="character-image puss">🐱</div>
+            </div>
+            <div class="floating-elements">
+                <div class="sparkle" style="top: 15%; left: 10%;">🌟</div>
+                <div class="cloud" style="top: 10%; right: 10%;">☁️</div>
+            </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page">
+            <div class="page-number">Page 2</div>
+            <div class="page-layout">
+                <div class="character-image puss">😸</div>
+                <div class="page-content">
+                    Puss smiled. "I need a brave friend. Will you join me?" Nehemiah nodded. "Yes, I will help!"
+                </div>
+                <div class="character-image nehemiah">😊</div>
+            </div>
+            <div class="floating-elements">
+                <div class="sparkle" style="top: 20%; left: 15%; animation-delay: 0.5s;">✨</div>
+                <div class="sparkle" style="bottom: 25%; right: 20%; animation-delay: 1s;">⭐</div>
+            </div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page">
+            <div class="page-number">Page 3</div>
+            <div class="page-layout">
+                <div class="character-image kitty">🐾</div>
+                <div class="page-content">
+                    Together they walked into the forest. Suddenly, a soft voice called out. It was <span class="character-name">Kitty Softpaws</span>, graceful and kind. She waved her tail and joined them.
+                </div>
+            </div>
+            <div class="floating-elements">
+                <div class="tree" style="top: 15%; left: 15%;">🌲</div>
+                <div class="tree" style="bottom: 20%; right: 10%;">🌳</div>
+                <div class="sparkle" style="top: 30%; right: 25%;">✨</div>
+            </div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page">
+            <div class="page-number">Page 4</div>
+            <div class="page-layout">
+                <div class="character-image jack">🎭</div>
+                <div class="page-content">
+                    "Trouble is coming," said Kitty. They saw a dark cloud above the hills. It was <span class="character-name">Big Jack Horner</span> with his magic bag of tricks!
+                </div>
+            </div>
+            <div class="floating-elements">
+                <div class="cloud" style="top: 10%; left: 20%; color: #696969;">⛈️</div>
+                <div class="magic-effect" style="top: 25%; right: 15%; color: #8A2BE2;">🔮</div>
+                <div class="magic-effect" style="bottom: 30%; left: 25%; color: #FF4500; animation-delay: 1s;">💫</div>
+            </div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page">
+            <div class="page-number">Page 5</div>
+            <div class="page-layout">
+                <div class="character-image nehemiah">😤</div>
+                <div class="page-content">
+                    Nehemiah held Puss's paw. "We must be brave," he whispered. Puss twirled his sword. "Bravery is my middle name!"
+                </div>
+                <div class="character-image puss">⚔️</div>
+            </div>
+            <div class="floating-elements">
+                <div class="sparkle" style="top: 20%; left: 20%;">💪</div>
+                <div class="magic-effect" style="bottom: 25%; right: 15%; color: #FFD700;">⭐</div>
+            </div>
+        </div>
+
+        <!-- Page 6 -->
+        <div class="page">
+            <div class="page-number">Page 6</div>
+            <div class="page-layout">
+                <div class="character-image goldilocks">👱‍♀️</div>
+                <div class="page-content">
+                    Out of the shadows came <span class="character-name">Goldilocks and the Three Bears</span>. "Stay out of our way!" Goldilocks warned. But Nehemiah stepped forward. "Maybe we can all share," he said kindly.
+                </div>
+                <div class="character-image bears">🐻</div>
+            </div>
+            <div class="floating-elements">
+                <div class="tree" style="top: 10%; left: 10%;">🌲</div>
+                <div class="sparkle" style="bottom: 20%; left: 20%;">🏠</div>
+            </div>
+        </div>
+
+        <!-- Page 7 -->
+        <div class="page">
+            <div class="page-number">Page 7</div>
+            <div class="page-layout">
+                <div class="character-image bears">🐻‍❄️</div>
+                <div class="page-content">
+                    The bears stopped growling. They looked at Nehemiah's smile. "Hmm," said Baby Bear, "maybe he's right."
+                </div>
+                <div class="character-image nehemiah">😇</div>
+            </div>
+            <div class="floating-elements">
+                <div class="sparkle" style="top: 25%; left: 25%;">💝</div>
+                <div class="sparkle" style="bottom: 30%; right: 20%;">🤝</div>
+            </div>
+        </div>
+
+        <!-- Page 8 -->
+        <div class="page">
+            <div class="page-number">Page 8</div>
+            <div class="page-layout">
+                <div class="page-content">
+                    Together, they faced Jack Horner's magic bag. Puss leaped. Kitty spun. Nehemiah pointed to the weak spot. "Hit there!" he cried. WHOOSH! The bag exploded with sparkles.
+                </div>
+            </div>
+            <div class="floating-elements">
+                <div class="magic-effect" style="top: 15%; left: 15%; color: #FF69B4;">💥</div>
+                <div class="magic-effect" style="top: 20%; right: 20%; color: #00CED1; animation-delay: 0.5s;">✨</div>
+                <div class="magic-effect" style="bottom: 25%; left: 25%; color: #FFD700; animation-delay: 1s;">🌟</div>
+                <div class="magic-effect" style="bottom: 30%; right: 15%; color: #FF4500; animation-delay: 1.5s;">💫</div>
+                <div class="sparkle" style="top: 35%; left: 50%; color: #9932CC;">⚡</div>
+            </div>
+        </div>
+
+        <!-- Page 9 -->
+        <div class="page">
+            <div class="page-number">Page 9</div>
+            <div class="page-layout">
+                <div class="character-image puss">🎩</div>
+                <div class="page-content">
+                    The sun lit up the sky. Puss bowed deeply. "You are a true hero, Nehemiah." Kitty purred, "You have a kind heart." Nehemiah grinned. "Adventure is best with friends."
+                </div>
+                <div class="character-image nehemiah">🏆</div>
+            </div>
+            <div class="floating-elements">
+                <div class="sparkle" style="top: 15%; left: 15%;">☀️</div>
+                <div class="sparkle" style="top: 25%; right: 20%;">🌈</div>
+                <div class="cloud" style="bottom: 25%; left: 20%;">☁️</div>
+            </div>
+        </div>
+
+        <!-- The End -->
+        <div class="page">
+            <div class="page-content" style="font-size: 36px; font-weight: bold; color: #8B0000;">
+                The End
+            </div>
+            <div class="sparkle" style="top: 25%; left: 20%;">🌟</div>
+            <div class="sparkle" style="top: 35%; right: 25%; animation-delay: 0.3s;">✨</div>
+            <div class="sparkle" style="bottom: 30%; left: 25%; animation-delay: 0.6s;">🌟</div>
+            <div class="sparkle" style="bottom: 40%; right: 20%; animation-delay: 0.9s;">✨</div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+        </div>
+
+        <div class="page-indicator" id="pageIndicator">Title Page</div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const totalPages = pages.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+
+        const pageNames = [
+            'Title Page',
+            'Page 1',
+            'Page 2', 
+            'Page 3',
+            'Page 4',
+            'Page 5',
+            'Page 6',
+            'Page 7',
+            'Page 8',
+            'Page 9',
+            'The End'
+        ];
+
+        function updateNavigation() {
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === totalPages - 1;
+            
+            pageIndicator.textContent = pageNames[currentPage];
+        }
+
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            
+            if (newPage >= 0 && newPage < totalPages) {
+                pages[currentPage].classList.remove('active');
+                currentPage = newPage;
+                pages[currentPage].classList.add('active');
+                updateNavigation();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changePage(-1);
+            } else if (event.key === 'ArrowRight') {
+                changePage(1);
+            }
+        });
+
+        // Initialize
+        updateNavigation();
+    </script>
+</body>
+</html>
