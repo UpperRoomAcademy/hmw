@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nehemiah's Homework</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #f0f9ff;
+    font-family: 'Nunito', sans-serif;
+    padding: 40px 24px 60px;
+    background-image: radial-gradient(circle at 8% 10%, #bae6fd 0%, transparent 35%),
+                      radial-gradient(circle at 92% 90%, #bbf7d0 0%, transparent 35%);
+  }
+
+  /* Header */
+  .header-box {
+    max-width: 860px;
+    margin: 0 auto 32px;
+    background: white;
+    border-radius: 20px;
+    padding: 26px 32px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.09);
+    border-top: 8px solid #0ea5e9;
+    text-align: center;
+  }
+
+  .header-box .fish-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: #0ea5e9;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .header-box h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.3rem;
+    color: #0c4a6e;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 0 #bae6fd;
+  }
+
+  .instruction {
+    background: #f0f9ff;
+    border-left: 5px solid #0ea5e9;
+    border-radius: 0 12px 12px 0;
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 1rem;
+    color: #0c4a6e;
+    font-weight: 800;
+    line-height: 1.7;
+    margin-top: 10px;
+  }
+
+  .instruction .teacher {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: #0284c7;
+  }
+
+  /* Name / Date line */
+  .name-line {
+    max-width: 860px;
+    margin: 0 auto 28px;
+    display: flex;
+    gap: 20px;
+  }
+
+  .name-line div {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 800;
+    color: #374151;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-bottom: 3px dashed #93c5fd;
+  }
+
+  /* Cards */
+  .cards-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .card-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  }
+
+  .card-wrap:nth-child(1)  { --accent: #0ea5e9; --light: #f0f9ff; --text: #0c4a6e; --soft: #bae6fd; }
+  .card-wrap:nth-child(2)  { --accent: #16a34a; --light: #f0fdf4; --text: #14532d; --soft: #bbf7d0; }
+  .card-wrap:nth-child(3)  { --accent: #d97706; --light: #fffbeb; --text: #78350f; --soft: #fde68a; }
+  .card-wrap:nth-child(4)  { --accent: #db2777; --light: #fdf2f8; --text: #831843; --soft: #fbcfe8; }
+  .card-wrap:nth-child(5)  { --accent: #7c3aed; --light: #f5f3ff; --text: #4c1d95; --soft: #ddd6fe; }
+  .card-wrap:nth-child(6)  { --accent: #0891b2; --light: #ecfeff; --text: #164e63; --soft: #a5f3fc; }
+  .card-wrap:nth-child(7)  { --accent: #ca8a04; --light: #fefce8; --text: #713f12; --soft: #fef08a; }
+  .card-wrap:nth-child(8)  { --accent: #dc2626; --light: #fef2f2; --text: #7f1d1d; --soft: #fecaca; }
+  .card-wrap:nth-child(9)  { --accent: #059669; --light: #ecfdf5; --text: #064e3b; --soft: #a7f3d0; }
+  .card-wrap:nth-child(10) { --accent: #6366f1; --light: #eef2ff; --text: #312e81; --soft: #c7d2fe; }
+
+  .card {
+    background: white;
+    border-left: 7px solid var(--accent);
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .num-badge {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--accent);
+    min-width: 38px;
+    text-align: center;
+    opacity: 0.7;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .vline {
+    width: 2px;
+    min-height: 54px;
+    background: var(--soft);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .question-body { flex: 1; }
+
+  .tag {
+    display: inline-block;
+    background: var(--light);
+    color: var(--text);
+    font-size: 0.67rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    color: #1f2937;
+    font-weight: 700;
+    line-height: 1.65;
+  }
+
+  .q-parts {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .q-ask {
+    font-size: 0.97rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #374151;
+  }
+
+  .q-ask .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .q-ask b { color: var(--accent); }
+
+  /* Answer blanks */
+  .answer-blank {
+    display: inline-block;
+    width: 90px;
+    border-bottom: 2.5px solid var(--accent);
+    margin-left: 6px;
+    vertical-align: bottom;
+  }
+
+  /* Fish dance + check row */
+  .fun-row {
+    background: var(--light);
+    border-left: 7px solid var(--accent);
+    padding: 10px 20px 10px 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fish-dance {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .check-q {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: var(--text);
+    background: var(--soft);
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header-box">
+  <div class="fish-title">🐟 MS. LIDIA'S CLASS 🐟</div>
+  <h1>Nehemiah's Homework 📚</h1>
+  <div class="instruction">
+    <span class="teacher">Ms. Lidia</span> says: Do all of them please and thank you 🙂<br>
+    Read each question <strong>carefully</strong>. For each problem, answer <strong>Part A</strong> (find who has more) and <strong>Part B</strong> (find the total together)!
+  </div>
+</div>
+
+<!-- Name / Date -->
+<div class="name-line">
+  <div>Name: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+  <div>Date: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+</div>
+
+<div class="cards-wrap">
+
+  <!-- Q1 -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">1</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together</span>
+        <p class="q-text">Lidia has <strong>2 more apples</strong> than Nehemiah. Nehemiah has <strong>3 apples</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many apples does Lidia have? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many apples do they have in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">🐠〰️🐟〰️🐡 &nbsp; 😂😂 &nbsp; Did a fish just do the swim?!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">2</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together</span>
+        <p class="q-text">Marcus has <strong>3 more crayons</strong> than Selam. Selam has <strong>4 crayons</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many crayons does Marcus have? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many crayons do they have in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">🐟💨🐠💨🐡 &nbsp; 😂🤣 &nbsp; Splash! The fish is dancing again!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">3</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together</span>
+        <p class="q-text">Seraphina collected <strong>4 more seashells</strong> than Nehemiah. Nehemiah collected <strong>5 seashells</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many seashells does Seraphina have? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many seashells do they have in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">〰️🐠〰️🐟〰️ &nbsp; 😂😂😂 &nbsp; Wiggle wiggle — fish can't stop!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">4</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together</span>
+        <p class="q-text">Lidia read <strong>6 more pages</strong> than Marcus. Marcus read <strong>7 pages</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many pages did Lidia read? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many pages did they read in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">🐡🌊🐠🌊🐟 &nbsp; 🤣🤣 &nbsp; The fish just flipped!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">5</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together</span>
+        <p class="q-text">Selam scored <strong>5 more points</strong> than Seraphina. Seraphina scored <strong>8 points</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many points did Selam score? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many points did they score in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">🐟✨🐠✨🐡 &nbsp; 😂😂 &nbsp; Boogie fish is in the building!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">6</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together</span>
+        <p class="q-text">Nehemiah has <strong>3 more toy cars</strong> than Selam. Selam has <strong>6 toy cars</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many toy cars does Nehemiah have? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many toy cars do they have in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">〰️〰️🐟〰️〰️ &nbsp; 🤣😂🤣 &nbsp; Zoom zoom — speedy fish dance!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q7 (harder) -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">7</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together · ⭐ A Bit Tricky!</span>
+        <p class="q-text">Seraphina baked <strong>7 more cookies</strong> than Lidia. Lidia baked <strong>9 cookies</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many cookies did Seraphina bake? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many cookies did they bake in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">🐠💃🐟💃🐡 &nbsp; 😂😂 &nbsp; This fish studied AND danced!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q8 (harder) -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">8</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together · ⭐ A Bit Tricky!</span>
+        <p class="q-text">Marcus collected <strong>8 more stickers</strong> than Nehemiah. Nehemiah collected <strong>12 stickers</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many stickers does Marcus have? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many stickers do they have in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">🌊🐡🌊🐠🌊 &nbsp; 🤣🤣🤣 &nbsp; Big splash — the fish is proud of you!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q9 (harder) -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">9</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together · ⭐ A Bit Tricky!</span>
+        <p class="q-text">Selam jumped <strong>9 more times</strong> than Seraphina. Seraphina jumped <strong>11 times</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many times did Selam jump? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many times did they jump in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">🐟⬆️🐠⬆️🐡 &nbsp; 😂😂 &nbsp; Even the fish is jumping now!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+  <!-- Q10 (hardest) -->
+  <div class="card-wrap">
+    <div class="card">
+      <div class="num-badge">10</div>
+      <div class="vline"></div>
+      <div class="question-body">
+        <span class="tag">More Than · Total Together · 🔥 Challenge!</span>
+        <p class="q-text">Lidia has <strong>10 more marbles</strong> than Nehemiah. Nehemiah has <strong>15 marbles</strong>.</p>
+        <div class="q-parts">
+          <div class="q-ask"><div class="dot"></div><b>A)</b> How many marbles does Lidia have? <span class="answer-blank"></span></div>
+          <div class="q-ask"><div class="dot"></div><b>B)</b> How many marbles do they have in total? <span class="answer-blank"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fun-row">
+      <div class="fish-dance">🐟🕺🐠🕺🐡🕺 &nbsp; 🤣🤣🤣 &nbsp; FINAL FISH DANCE — You made it!!</div>
+      <div class="check-q">✏️ Did you read it right?<br>Did you do it right? ✅</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
